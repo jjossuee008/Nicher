@@ -10,5 +10,61 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL");
+}
+
+enum Role {
+  Artista
+  Oyente
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  passwordHash String @db.VarChar(254)
+  accountType Role
+  username String @db.VarChar(30) @unique
+  createdAt DateTime @default(now())
+
+
+  comentarios Comment[]
+  cancionesGuardadas SavedSong[]
+
+  @@map("User")
+}
+
+model Song {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(150)
+  genre String? @db.VarChar(50)
+  audioUrl String
+  createdAt DateTime @default(now())
+
+  comentarios Comment[]
+  cancionesGuardadas SavedSong[]
+
+  @@map("Song")
+}
+
+model Comment {
+  id Int @id @default(autoincrement())
+  text String
+  userId Int
+  songId Int
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade) 
+  song Song @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@map("comentarios")
+}
+
+model SavedSong {
+  userId Int
+  songId Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  song Song @relation(fields: [songId], references: [id], onDelete: Cascade)
+
+  @@id(userId,songId)
+  @@map("cancionesGuardadas")
 }
