@@ -19,39 +19,43 @@ enum Role {
 
 model User {
   id Int @id @default(autoincrement())
+  bio String? @db.VarChar(100)
   email String @db.VarChar(254) @unique 
   passwordHash String @db.VarChar(255)
   accountType Role
   username String @db.VarChar(30) @unique
+  profilePictureUrl String?
+  bannerUrl String?
   createdAt DateTime @default(now())
 
 
   comments Comment[]
   savedSongs SavedSong[]
-  following Follow[] @relation("seguidor")
-  followers Follow[] @relation("seguido")
-  songArtist SongArtist[]
+  following Follow[] @relation("follower")
+  followers Follow[] @relation("followed")
+  songArtists SongArtist[]
 
-  @@map("User")
+  @@map("users")
 }
 
 model Song {
   id Int @id @default(autoincrement())
   title String @db.VarChar(150)
   genre String? @db.VarChar(50)
+  pictureUrl String
   audioUrl String
   createdAt DateTime @default(now())
 
   comments Comment[]
   savedSongs SavedSong[]
-  songArtist SongArtist[]
+  songArtists SongArtist[]
 
-  @@map("Song")
+  @@map("songs")
 }
 
 model Comment {
   id Int @id @default(autoincrement())
-  text String
+  text String @db.VarChar(150)
   userId Int
   songId Int
   createdAt DateTime @default(now())
@@ -72,7 +76,7 @@ model SavedSong {
   song Song @relation(fields: [songId], references: [id], onDelete: Cascade)
 
   @@id([userId,songId])
-  @@map("savedSongs")
+  @@map("saved_songs")
 }
 
 model Follow{
@@ -80,20 +84,20 @@ model Follow{
   followedId Int
   createdAt DateTime @default(now())
 
-  seguidor User @relation("seguidor", fields: [followerId], references: [id], onDelete: Cascade)
-  seguido User @relation("seguido", fields: [followedId], references: [id], onDelete: Cascade)
+  follower User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followed User @relation("followed", fields: [followedId], references: [id], onDelete: Cascade)
 
   @@id([followerId,followedId])
-  @@map("follow")
+  @@map("follows")
 }
 
 model SongArtist {
   artistId Int
   songId Int
 
-  artista User @relation(fields: [artistId], references: [id], onDelete: Cascade)
-  cancion Song @relation(fields: [songId], references: [id], onDelete: Cascade)
+  artist User @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  song Song @relation(fields: [songId], references: [id], onDelete: Cascade)
 
   @@id([artistId,songId])
-  @@map("songArtist")
+  @@map("song_artists")
 }
