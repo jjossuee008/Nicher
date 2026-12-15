@@ -85,7 +85,7 @@ Las plataformas generalistas, como Spotify, concentran su visibilidad en artista
 - **Tailwind CSS:** da estilo a la web mediante clases cortas escritas directamente en el HTML. Permite definir la paleta de colores de Nicher una sola vez y reutilizarla por nombre en toda la web.
 - **PostgreSQL:** base de datos donde se guardarán usuarios, canciones, comentarios y seguidores. Se ha elegido por ser gratuita y por adaptarse bien a datos muy relacionados entre sí. Se utiliza a través del servicio Neon.
 - **Prisma:** define las tablas de la base de datos y permite consultar sus datos desde el código, sin escribir SQL a mano.
-- **Auth.js:** gestiona el registro y el inicio de sesión. La autenticación es una zona delicada de seguridad, y usar una herramienta consolidada reduce el riesgo de errores graves frente a una implementación propia.
+- **Better Auth** gestiona el registro y el inicio de sesión. La autenticación es una zona delicada de seguridad, y usar una herramienta consolidada reduce el riesgo de errores graves frente a una implementación propia.
 
 ## 4.3 Diseño y administración
 
