@@ -13,15 +13,14 @@ datasource db {
 }
 
 enum Role {
-  Artista
-  Oyente
+  LISTENER
+  ARTIST
 }
 
 model User {
   id Int @id @default(autoincrement())
   bio String? @db.VarChar(100)
   email String @db.VarChar(254) @unique 
-  passwordHash String @db.VarChar(255)
   accountType Role
   username String @db.VarChar(30) @unique
   profilePictureUrl String?
